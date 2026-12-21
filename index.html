@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b91c1c">
+<title data-i18n="title">MANAS TEPLO KG</title>
+<style>
+:root{
+  --bg:#f4f6fa;
+  --paper:#ffffff;
+  --ink:#142233;
+  --muted:#64748b;
+  --hot:#dc2626;
+  --hot-dark:#991b1b;
+  --hot-soft:#fef2f2;
+  --cold:#1d4ed8;
+  --cold-dark:#1e3a8a;
+  --cold-soft:#eff6ff;
+  --line:#dbe3ee;
+  --ok:#0f766e;
+  --ok-soft:#ecfdf5;
+  --warn:#b45309;
+  --warn-soft:#fffbeb;
+  --grad-header:linear-gradient(135deg,#991b1b 0%,#7f1d1d 45%,#1e3a8a 100%);
+  --grad-hero:linear-gradient(135deg,#dc2626 0%,#1d4ed8 100%);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--grad-header);color:#fff;padding:16px;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(30,58,138,.18)}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.28)}
+h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;font-size:12px;color:#e2e8f0}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#fff}
+.pill button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}
+main{max-width:940px;margin:auto;padding:12px 13px 104px}
+h2{font-size:16.5px;margin:14px 2px 8px;color:var(--cold-dark);display:flex;justify-content:space-between;align-items:center;gap:8px}
+h3{font-size:14px;margin:0 0 8px;color:var(--cold-dark)}
+.card,.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin:8px 0;box-shadow:0 4px 16px rgba(20,34,51,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(min-width:680px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.stat{margin:0;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.stat b{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere}
+.stat.hot{background:var(--hot-soft);border-color:#fecaca;color:var(--hot-dark)}
+.stat.cold{background:var(--cold-soft);border-color:#bfdbfe;color:var(--cold-dark)}
+.stat.ok{background:var(--ok-soft);border-color:#a7f3d0;color:var(--ok)}
+.stat.warn{background:var(--warn-soft);border-color:#fde68a;color:var(--warn)}
+.hero{background:var(--grad-hero);color:#fff;border:0}
+.hero small{color:rgba(255,255,255,.88)}
+.hero strong{display:block;font-size:22px;margin:4px 0}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:9px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cold);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{border:0;border-radius:11px;background:var(--hot);color:#fff;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.cold{background:var(--cold);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.light{background:var(--cold-soft);color:var(--cold-dark);border:1px solid #bfdbfe}
+.btn.red-soft{background:var(--hot-soft);color:var(--hot-dark);border:1px solid #fecaca}
+.btn.small{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.btn.full{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;overflow-x:auto;z-index:20;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(20,34,51,.08)}
+nav button{flex:1;min-width:68px;border:0;background:none;color:var(--muted);font-size:10px;padding:4px 3px;cursor:pointer;white-space:nowrap;border-radius:10px}
+nav button span{display:block;font-size:17px;margin-bottom:2px}
+nav button.active{color:#fff;background:var(--grad-hero);font-weight:800}
+.hidden{display:none!important}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--cold-soft);color:var(--cold-dark)}
+.tag.hot{background:var(--hot-soft);color:var(--hot-dark)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.item-box{border:1px solid var(--line);border-left:5px solid var(--cold);border-radius:14px;padding:11px 12px;margin-bottom:8px;background:#fff;cursor:pointer}
+.item-box.hot-border{border-left-color:var(--hot)}
+.item-box.warn-border{border-left-color:var(--warn)}
+.item-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.empty{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+.auth-screen{position:fixed;inset:0;background:var(--grad-header);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.auth-box{width:100%;max-width:430px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f5f9;padding:4px;border-radius:12px;margin:12px 0}
+.auth-tabs button{border:0;border-radius:9px;padding:9px;font-weight:800;cursor:pointer;background:transparent;color:var(--muted)}
+.auth-tabs button.active{background:#fff;color:var(--hot-dark);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-card{width:100%;max-width:520px;background:#fff;border-radius:20px;padding:18px;max-height:86vh;overflow-y:auto}
+.avatar-box{width:54px;height:54px;border-radius:16px;background:var(--cold-soft);border:2px solid var(--cold);display:grid;place-items:center;font-size:24px;overflow:hidden;flex-shrink:0}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+.chat-wrap{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:740px){.chat-wrap{grid-template-columns:280px 1fr}}
+.chat-msgs{max-height:340px;overflow-y:auto;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg-bubble{max-width:82%;padding:8px 12px;border-radius:14px;font-size:13px;line-height:1.4}
+.msg-mine{align-self:flex-end;background:var(--grad-hero);color:#fff}
+.msg-other{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.rank-badge{width:28px;height:28px;border-radius:999px;display:inline-grid;place-items:center;font-weight:900;font-size:13px;background:var(--cold-soft);color:var(--cold-dark)}
+.rank-1{background:#fef3c7;color:#92400e}
+.rank-2{background:#e2e8f0;color:#1e293b}
+.rank-3{background:#ffedd5;color:#9a3412}
+
+.live-banner{background:linear-gradient(135deg,#0f766e 0%,#1d4ed8 100%);color:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fin-card{background:linear-gradient(135deg,#fef2f2 0%,#eff6ff 100%);border:1px solid #bfdbfe;border-radius:14px;padding:11px 12px;margin:8px 0}
+.fin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.fin-cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.fin-cell small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.fin-cell b{display:block;font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
+.note-msg{display:flex;gap:8px;align-items:flex-start;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.note-av{width:30px;height:30px;border-radius:10px;background:var(--cold-soft);display:grid;place-items:center;font-size:13px;overflow:hidden;flex-shrink:0}
+.note-av img{width:100%;height:100%;object-fit:cover}
+.receipt-preview{background:#f8fafc;border:1px dashed #94a3b8;border-radius:16px;padding:14px;margin-top:8px}
+.receipt-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.receipt-row:last-child{border-bottom:0}
+
+
+/* === MANAS TEPLO KG ONLINE RECEIPT (like Non Hisob style) === */
+.mtk-receipt{
+  background:#fff;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 12px 32px rgba(20,34,51,.14);
+  border:1px solid #e2e8f0;
+  margin-top:6px;
+}
+.mtk-rcp-head{
+  background:linear-gradient(135deg,#991b1b 0%,#7f1d1d 42%,#1e3a8a 100%);
+  color:#fff;
+  padding:20px 16px 18px;
+  text-align:center;
+}
+.mtk-rcp-check{
+  width:46px;height:46px;border-radius:999px;
+  background:rgba(255,255,255,.18);
+  border:1.5px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;margin:0 auto 10px;
+  font-size:22px;font-weight:900;color:#fff;
+}
+.mtk-rcp-title{font-size:15.5px;font-weight:900;letter-spacing:.4px}
+.mtk-rcp-sub{font-size:12px;opacity:.88;margin-top:4px}
+.mtk-rcp-amtbox{
+  background:#f1f5f9;
+  border-radius:14px;
+  margin:14px 14px 8px;
+  padding:14px 12px;
+  text-align:center;
+}
+.mtk-rcp-amtbox small{display:block;font-size:11px;font-weight:700;color:#64748b;letter-spacing:.4px;text-transform:uppercase}
+.mtk-rcp-amtbox b{display:block;font-size:28px;font-weight:900;color:#0f172a;margin-top:4px}
+.mtk-rcp-body{padding:4px 16px 12px}
+.mtk-rcp-row{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:8px 0;border-bottom:1px solid #eef2f6;font-size:12.5px;
+}
+.mtk-rcp-row:last-child{border-bottom:0}
+.mtk-rcp-row span{color:#64748b;font-weight:600;flex-shrink:0}
+.mtk-rcp-row b{color:#0f172a;text-align:right;overflow-wrap:anywhere}
+.mtk-rcp-ok{color:#0f766e!important;font-weight:800}
+.mtk-rcp-foot{
+  text-align:center;font-size:11px;color:#64748b;
+  padding:10px 14px 14px;border-top:1px dashed #cbd5e1;
+}
+
+/* === DISTINCTIVE PAYOUT CARDS INSIDE SITE MODAL === */
+.pay-card-v2{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,#ecfdf5 0%,#eff6ff 100%);
+  border:1px solid #a7f3d0;
+  border-left:5px solid #0f766e;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:7px;
+  cursor:pointer;
+}
+.pay-card-v2 .pay-left{display:flex;align-items:center;gap:9px;min-width:0}
+.pay-card-v2 .pay-ic{
+  width:34px;height:34px;border-radius:11px;
+  background:#0f766e;color:#fff;
+  display:grid;place-items:center;font-size:16px;flex-shrink:0;
+}
+.pay-card-v2 .pay-title{font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pay-card-v2 .pay-meta{font-size:11px;color:#475569;margin-top:2px}
+.pay-card-v2 .pay-right{text-align:right;flex-shrink:0}
+.pay-card-v2 .pay-amt{font-size:14.5px;font-weight:900;color:#0f766e}
+.pay-card-v2 .pay-badge{display:inline-block;font-size:10px;font-weight:800;color:#1d4ed8;background:#dbeafe;padding:2px 7px;border-radius:999px;margin-top:2px}
+
+/* === INSTAGRAM / MESSENGER COMPACT COMMENTS === */
+.ig-comment{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:6px 4px;
+  border-bottom:1px solid #f1f5f9;
+}
+.ig-comment:last-child{border-bottom:0}
+.ig-av{
+  width:28px;height:28px;border-radius:999px;
+  background:var(--cold-soft);border:1px solid #bfdbfe;
+  display:grid;place-items:center;font-size:12px;
+  overflow:hidden;flex-shrink:0;
+}
+.ig-av img{width:100%;height:100%;object-fit:cover}
+.ig-body{flex:1;min-width:0;line-height:1.35}
+.ig-nick{font-size:11.5px;font-weight:800;color:#334155}
+.ig-time{font-size:10px;color:#94a3b8;margin-left:6px;font-weight:600}
+.ig-text{font-size:13px;color:#0f172a;margin-top:1px;word-wrap:break-word}
+
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- KIRISH / RO'YXATDAN O'TISH -->
+<div id="authGate" class="auth-screen">
+  <div class="auth-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div class="brand">
+        <div class="logo" style="background:var(--grad-hero);color:#fff">🔥❄</div>
+        <div>
+          <h2 style="margin:0;color:var(--hot-dark)">MANAS TEPLO KG</h2>
+          <div class="meta" id="authSubTxt" data-i18n="authSub">Otoplenie xizmati</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button type="button" class="btn small" id="authLangUz" onclick="setLang('uz')">UZ</button>
+        <button type="button" class="btn light small" id="authLangRu" onclick="setLang('ru')">RU</button>
+      </div>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" id="tabLogin" class="active" onclick="switchAuthTab('login')">🔑 Kirish</button>
+      <button type="button" id="tabReg" onclick="switchAuthTab('register')">📝 Ro'yxatdan o'tish</button>
+    </div>
+
+    <div id="loginBox">
+      <label id="lblLoginId">Email yoki @Nick</label>
+      <input id="loginId" type="text" placeholder="tohir.yusupov792@gmail.com">
+      <label id="lblLoginPass">Parol</label>
+      <input id="loginPass" type="password" placeholder="Parol">
+      <button type="button" class="btn full" id="btnDoLogin" style="margin-top:12px" onclick="doLogin()">🔑 Kirish</button>
+    </div>
+
+    <div id="regBox" class="hidden">
+      <label data-i18n="fullNameLbl">Ism Familiya</label>
+      <input id="regName" type="text" placeholder="Masalan: Odilbek aka">
+      <label data-i18n="nickLbl">Unikal @Nick (1 martalik)</label>
+      <input id="regNick" type="text" placeholder="masalan: odil_usta">
+      <label data-i18n="emailLbl">Email</label>
+      <input id="regEmail" type="email" placeholder="worker@gmail.com">
+      <label data-i18n="passMinLbl">Parol (kamida 6 belgi)</label>
+      <input id="regPass" type="password" placeholder="Parol">
+      <div class="meta" id="regHint" style="margin-top:6px"></div>
+      <button type="button" class="btn cold full" id="btnDoReg" style="margin-top:10px" onclick="doRegister()">📝 Ro'yxatdan o'tish</button>
+    </div>
+
+    <div id="authMsg" class="meta" style="color:var(--hot);font-weight:700;margin-top:8px"></div>
+    <div id="authCloudState" class="meta" data-i18n="cloudConnecting" style="margin-top:8px;text-align:center">☁ Bulutga ulanmoqda...</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="avatar-box" id="hdrAvatar" style="width:48px;height:48px;border-radius:15px;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff">🔥❄</div>
+    <div style="flex:1">
+      <h1>MANAS TEPLO KG</h1>
+      <p id="hdrSub">Otoplenie xizmati</p>
+      <div class="pill-row">
+        <span class="pill" id="hdrUser" data-i18n="guest">Mehmon</span>
+        <span class="pill" id="hdrCloud" data-i18n="cloudConnecting">☁ Ulanmoqda...</span>
+        <span class="pill"><button type="button" onclick="doLogout()">🚪 Chiqish</button></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. BOSH MENYU -->
+  <section id="sec-home">
+    <h2>🏠 Bosh menyu</h2>
+    <div class="card hero" id="activeWorkHero">
+      <div id="homeWorkStatus"></div>
+    </div>
+
+    <div class="card">
+      <h3 id="lblWorkBoxTitle">▶ Ishni boshlash / Tugatish</h3>
+      <label id="lblSiteSelect">Obyektni tanlang</label>
+      <select id="homeSiteSelect"></select>
+      <div class="actions">
+        <button type="button" class="btn ok" id="btnStartWork" onclick="startWorkOnSelectedSite()">▶ Ishni boshlash</button>
+        <button type="button" class="btn" id="btnFinishWork" onclick="confirmFinishTodayWork()">✔ Shu kungiligini bitish (Tugatish)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="lblMiniStatTitle">📊 Mini statistika</h3>
+      <div class="row">
+        <div><label>Dan</label><input id="homeFrom" type="date" onchange="renderHome()"></div>
+        <div><label>Gacha</label><input id="homeTo" type="date" onchange="renderHome()"></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <div class="stat cold"><small id="lblRangePaid">Tanlangan oraliqda olingan</small><b id="homeRangePaid">0</b></div>
+        <div class="stat hot"><small id="lblRangeDays">Ishlangan kunlar</small><b id="homeRangeDays">0</b></div>
+      </div>
+      <div id="homeRangePayouts" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 2. OBYEKT MENYUSI -->
+  <section id="sec-sites" class="hidden">
+    <h2>🏗 Obyektlar</h2>
+    <div class="card" id="createSiteCard">
+      <h3 id="lblCreateSiteTitle">➕ Yangi obyekt qo'shish</h3>
+      <div class="row">
+        <div><label>Obyekt nomi *</label><input id="siteName" placeholder="Masalan: Suzoq 2-qavat"></div>
+        <div><label>Boshlangan sana</label><input id="siteStart" type="date"></div>
+      </div>
+      <div class="row">
+        <div><label>Egasining ismi (ixtiyoriy)</label><input id="siteOwner" placeholder="Ixtiyoriy"></div>
+        <div><label>Egasining nomeri (ixtiyoriy)</label><input id="sitePhone" placeholder="Ixtiyoriy"></div>
+      </div>
+      <div class="row">
+        <div><label>Obyektdan olingan ish haqi (so'm)</label><input id="siteEarned" type="number" min="0" value="0"></div>
+        <div><label>Holati</label><select id="siteStatus"><option value="active">🔥 Ishlamoqda</option><option value="done">✅ Yakunlangan</option></select></div>
+      </div>
+      <button type="button" class="btn full" id="btnAddSite" style="margin-top:10px" onclick="addSite()">➕ Qo'shish</button>
+    </div>
+
+    <div class="card">
+      <h3 id="lblSitesListTitle">📋 Obyektlar ro'yxati</h3>
+      <div id="sitesList"></div>
+    </div>
+  </section>
+
+  <!-- 3. ISHCHILAR MENYUSI -->
+  <section id="sec-workers" class="hidden">
+    <h2>👷 Ishchilar statistikasi</h2>
+    <div class="card">
+      <div class="row">
+        <div><label data-i18n="presetLbl">Tezkor davr</label>
+          <select id="workerPreset" onchange="applyWorkerPreset()">
+            <option value="custom" data-i18n="presetCustom">Kun oralig'i</option>
+            <option value="week" data-i18n="presetWeek">Haftalik (7 kun)</option>
+            <option value="month" selected data-i18n="presetMonth">Oylik (30 kun)</option>
+            <option value="year" data-i18n="presetYear">Yillik (365 kun)</option>
+          </select>
+        </div>
+        <div id="workerPickWrap"><label data-i18n="workerPickLbl">Ishchini tanlang</label><select id="workerSelect" onchange="renderWorkersTab()"></select></div>
+      </div>
+      <div class="row">
+        <div><label>Dan</label><input id="wrkFrom" type="date" onchange="renderWorkersTab()"></div>
+        <div><label>Gacha</label><input id="wrkTo" type="date" onchange="renderWorkersTab()"></div>
+      </div>
+      <div id="workerDetailBox" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 4. STATISTIKA (REYTING 1, 2, 3) -->
+  <section id="sec-stats" class="hidden">
+    <h2>📈 Statistika (1 · 2 · 3-o'rin)</h2>
+    <div class="card">
+      <div class="row">
+        <div><label>Dan</label><input id="stFrom" type="date" onchange="renderStatsTab()"></div>
+        <div><label>Gacha</label><input id="stTo" type="date" onchange="renderStatsTab()"></div>
+      </div>
+      <div id="statsSummaryCards" class="grid" style="margin-top:10px"></div>
+      <div id="statsLeaderboard" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 5. TARIX -->
+  <section id="sec-history" class="hidden">
+    <h2>🕒 Tarix (Kelish-ketish va Tushgan pullar)</h2>
+    <div class="card" id="historyList"></div>
+  </section>
+
+  <!-- 6. CHAT (NICK ORQALI QIDIRISH + OBUNA) -->
+  <section id="sec-chat" class="hidden">
+    <h2>💬 Chat (@Nick qidiruv va Obuna)</h2>
+    <div class="chat-wrap">
+      <div class="card">
+        <label data-i18n="searchNickLbl">Sherikni @nick bilan izlash</label>
+        <input id="chatSearchNick" placeholder="@nick..." oninput="renderChatSidebar()">
+        <div id="chatPeersList" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="item-top" style="margin-bottom:8px">
+          <b id="chatActivePeerTitle" data-i18n="pickPeerTitle">Suhbatdosh tanlang</b>
+          <button type="button" class="btn light small hidden" id="btnFollowPeer" onclick="toggleFollowPeer()">⭐ Obuna bo'lish</button>
+        </div>
+        <div id="chatMessagesBox" class="chat-msgs"></div>
+        <div class="row" style="margin-top:8px;grid-template-columns:1fr auto">
+          <input id="chatInput" placeholder="Xabar yozing...">
+          <button type="button" class="btn cold" onclick="sendChatMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. NASTROYKA (PROFIL, 1 MARTALIK @NICK, RASM, 2 TIL) -->
+  <section id="sec-settings" class="hidden">
+    <h2>⚙ Nastroyka</h2>
+    <div class="card">
+      <div class="brand" style="margin-bottom:10px">
+        <div class="avatar-box" id="setAvatarPreview">👤</div>
+        <div>
+          <b id="setDispName" data-i18n="guest">Foydalanuvchi</b>
+          <div class="meta" id="setDispNick">@nick</div>
+        </div>
+      </div>
+      <label>Profil rasmi</label>
+      <input type="file" accept="image/*" onchange="uploadAvatar(event)">
+      <div class="row">
+        <div><label>Ism Familiya</label><input id="setName"></div>
+        <div><label>Telefon nomer</label><input id="setPhone"></div>
+      </div>
+      <label>Unikal @Nick (1 martalik — sayt bo'yicha 1 kishiga)</label>
+      <input id="setNick" placeholder="masalan: usta_ali">
+      <label>Til / Язык</label>
+      <select id="setLang" onchange="setLang(this.value)">
+        <option value="uz">🇺🇿 O'zbekcha</option>
+        <option value="ru">🇷🇺 Русский</option>
+      </select>
+      <button type="button" class="btn full" id="btnSaveProfile" style="margin-top:12px" onclick="saveProfile()">💾 Profilni saqlash</button>
+    </div>
+  </section>
+
+  <!-- 8. ADMIN PANELI (REGISTRATSIYA, TASDIQ, ROL, PUL BERISH, BULUT) -->
+  <section id="sec-admin" class="hidden">
+    <h2>🛡 Admin — Akkauntlar, Rollar va Pul berish</h2>
+    <div class="card">
+      <h3 data-i18n="admCreateTitle">➕ Admin orqali yangi akkaunt yaratish</h3>
+      <div class="row">
+        <div><label>Ism Familiya</label><input id="admRegName" placeholder="Ism"></div>
+        <div><label>@Nick</label><input id="admRegNick" placeholder="nick"></div>
+      </div>
+      <div class="row">
+        <div><label>Email</label><input id="admRegEmail" type="email" placeholder="user@gmail.com"></div>
+        <div><label>Parol</label><input id="admRegPass" type="text" placeholder="123456"></div>
+      </div>
+      <label>Rol</label>
+      <select id="admRegRole">
+        <option value="worker">Ishchi</option>
+        <option value="chef">Shef</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button type="button" class="btn ok full" id="btnAdmCreate" style="margin-top:10px" onclick="adminCreateAccount()">➕ Akkaunt yaratish</button>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="pendingTitle">⏳ Tasdiq kutayotganlar</h3>
+      <div id="admPendingBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="allUsersTitle">👥 Barcha akkauntlar</h3>
+      <div id="admUsersBox"></div>
+    </div>
+
+    <div class="card">
+      <h3 data-i18n="cloudTitle">☁ Bulut (Firebase Firestore — Realtime)</h3>
+      <div class="meta" id="admCloudHint"></div>
+      <div class="actions">
+        <button type="button" class="btn light small" id="btnPushLocal" onclick="pushAllLocalToCloud()">⬆ Lokal ma'lumotni bulutga yuklash</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn light" id="btnModalClose" onclick="closeModal()">Yopish</button>
+      <button type="button" class="btn" id="modalSaveBtn">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASTKI MENYU -->
+<nav id="mainNav"></nav>
+
+<!-- FIREBASE SDK (COMPAT — BARACHA TELEFONLARDA BARQAROR ISHLAYDI) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const SUPER_ADMIN_EMAIL = 'tohir.yusupov792@gmail.com';
+const DB_KEY = 'otoplenie_v3_db';
+const LANG_KEY = 'otoplenie_lang';
+const $ = id => document.getElementById(id);
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCWFyhKhNluPwfZ3yIf9qIBHqUf3L3nxIE",
+  authDomain: "manas-teplo-2004.firebaseapp.com",
+  projectId: "manas-teplo-2004",
+  storageBucket: "manas-teplo-2004.firebasestorage.app",
+  messagingSenderId: "686309736614",
+  appId: "1:686309736614:web:f14b540a016148deea3467"
+};
+
+let fsDb = null;
+let cloudReady = false;
+
+function initFirebase() {
+  try {
+    if (typeof firebase !== 'undefined') {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      fsDb = firebase.firestore();
+      setCloudBadge('☁ Ulanmoqda...');
+      listenCloudCollections();
+    } else {
+      setCloudBadge('☁ Local (SDK yoq)');
+    }
+  } catch (e) {
+    setCloudBadge('☁ Xato: ' + (e.message || 'init'));
+  }
+}
+
+function setCloudBadge(txt) {
+  if ($('hdrCloud')) $('hdrCloud').textContent = txt;
+  if ($('authCloudState')) $('authCloudState').textContent = txt;
+}
+
+const LANG_DICT = {
+  uz: {
+    title: `MANAS TEPLO KG`,
+    hdrSub: `Otoplenie xizmati — Obyekt, Davomat va Avans`,
+    authSub: `Otoplenie xizmati`,
+    guest: `Mehmon`,
+    cloudConnecting: `☁ Bulutga ulanmoqda...`,
+    tabLogin: `🔑 Kirish`,
+    tabReg: `📝 Ro'yxatdan o'tish`,
+    loginId: `Email yoki @Nick`,
+    loginPass: `Parol`,
+    emailLbl: `Email`,
+    passMinLbl: `Parol (kamida 6 belgi)`,
+    regHint: `ℹ <b>tohir.yusupov792@gmail.com</b> avtomatik <b>Admin</b> bo'ladi. Boshqa akkauntlarni faqat <b>Admin</b> tasdiqlaydi.`,
+    loginBtn: `🔑 Kirish`,
+    regBtn: `📝 Ro'yxatdan o'tish`,
+    logout: `🚪 Chiqish`,
+    homeTitle: `🏠 Bosh menyu`,
+    sitesTitle: `🏗 Obyektlar`,
+    workersTitle: `👷 Ishchilar statistikasi`,
+    statsTitle: `📈 Statistika`,
+    historyTitle: `🕒 Tarix`,
+    chatTitle: `💬 Chat`,
+    settingsTitle: `⚙ Nastroyka`,
+    adminTitle: `🛡 Admin`,
+    workBoxTitle: `▶ Ishni boshlash / Tugatish`,
+    siteSelectLbl: `Obyektni tanlang`,
+    startWorkBtn: `▶ Ishni boshlash`,
+    finishWorkBtn: `✔ Shu kungiligini bitish (Tugatish)`,
+    miniStatTitle: `📊 Mini statistika`,
+    fromLbl: `Dan`,
+    toLbl: `Gacha`,
+    rangePaidLbl: `Tanlangan oraliqda olingan`,
+    rangeDaysLbl: `Ishlangan kunlar`,
+    activeStatus: `✓ Ishlamoqda`,
+    startedAtLbl: `Boshlagan vaqt`,
+    elapsedLbl: `Ishlayotganiga`,
+    idleStatus: `⏸ Hozir ishlamayapsiz`,
+    idleSub: `Pastdagi "Ishni boshlash" tugmasi bilan vaqtni yozing`,
+    noActiveSite: `Faol obyekt yoq`,
+    noRangePaid: `Tanlangan oraliqda pul olinmagan`,
+    dateLbl: `Sana`,
+    sumLbl: `so'm`,
+    daysWord: `kun`,
+    hoursWord: `soat`,
+    createSiteTitle: `➕ Yangi obyekt qo'shish`,
+    siteNameLbl: `Obyekt nomi *`,
+    siteStartLbl: `Boshlangan sana`,
+    siteOwnerLbl: `Egasining ismi (ixtiyoriy)`,
+    sitePhoneLbl: `Egasining nomeri (ixtiyoriy)`,
+    siteEarnedLbl: `Obyektdan olingan ish haqi (so'm)`,
+    siteStatusLbl: `Holati`,
+    statusActive: `🔥 Ishlamoqda`,
+    statusDone: `✅ Yakunlangan`,
+    addSiteBtn: `➕ Qo'shish`,
+    sitesListTitle: `📋 Obyektlar ro'yxati`,
+    presetLbl: `Tezkor davr`,
+    presetCustom: `Kun oralig'i`,
+    presetWeek: `Haftalik (7 kun)`,
+    presetMonth: `Oylik (30 kun)`,
+    presetYear: `Yillik (365 kun)`,
+    workerPickLbl: `Ishchini tanlang`,
+    workedHoursLbl: `Ishlangan soat`,
+    receivedMoneyLbl: `Olingan pul`,
+    searchNickLbl: `Sherikni @nick bilan izlash`,
+    pickPeerTitle: `Suhbatdosh tanlang`,
+    followBtn: `⭐ Obuna bo'lish`,
+    followingBtn: `✔ Obuna bo'lingan`,
+    msgPlaceholder: `Xabar yozing...`,
+    avatarLbl: `Profil rasmi`,
+    fullNameLbl: `Ism Familiya`,
+    phoneLbl: `Telefon nomer`,
+    nickLbl: `Unikal @Nick (1 martalik)`,
+    langLbl: `Til / Язык`,
+    saveProfileBtn: `💾 Profilni saqlash`,
+    admCreateTitle: `➕ Admin orqali yangi akkaunt yaratish`,
+    roleLbl: `Rol`,
+    createAccBtn: `➕ Akkaunt yaratish`,
+    pendingTitle: `⏳ Tasdiq kutayotganlar`,
+    allUsersTitle: `👥 Barcha akkauntlar`,
+    cloudTitle: `☁ Bulut (Firebase Firestore — Realtime)`,
+    admCloudHint: `Loyiha: <b>manas-teplo-2004</b> · Barcha qurilmalar avtomatik jonli sinxronlanadi (onSnapshot).`,
+    pushLocalBtn: `⬆ Lokal ma'lumotni bulutga yuklash`,
+    closeBtn: `Yopish`,
+    saveBtn: `Saqlash`,
+    historyEmpty: `Tarix bo'sh`,
+    siteEmpty: `Obyektlar yoq`,
+    nowLbl: `Hozir`,
+    receiptLbl: `PNG chek`,
+    noteLbl: `Izoh`,
+    noWorkInRange: `Tanlangan davrda ish topilmadi`,
+    totalReceivedLbl: `Jami olgan pul`,
+    workedSitesLbl: `Ishlagan obyektlar`,
+    sitePaidLbl: `Shu obyektdan olgan pul`,
+    noPeerFound: `Sherik topilmadi`,
+    noMsgs: `Xabarlar yo'q`,
+    noPending: `Tasdiq kutayotganlar yo'q`,
+    startedLbl: `Boshlangan`,
+    durationLbl: `Davomiyligi`,
+    statusLbl: `Holat`,
+    activeWorkersLbl: `Ishlayotganlar`,
+    fromOwnerLbl: `Egasidan olingan`,
+    paidLbl: `Berilgan`,
+    remLbl: `Qolgan`,
+    statusActiveShort: `Ishlamoqda`,
+    statusDoneShort: `Yakunlangan`,
+    noneLbl: `Yo'q`,
+    finishModalTitle: `Ishni tugatishni tasdiqlash`,
+    finishModalBody: `obyektidagi bugungi ishingizni tugatishni tasdiqlaysizmi?`,
+    workStartedToast: `▶ Ish boshlandi!`,
+    workFinishedToast: `✔ Ish tugadi`,
+    siteAddedToast: `🏗 Obyekt qo'shildi`,
+    payoutSavedToast: `💰 Pul yozildi!`,
+    noteAddedToast: `Izoh qo'shildi`,
+    noteDeletedToast: `🗑 Izoh o'chirildi`,
+    liveNowTitle: `🟢 Hozir shu obyektta ishlamoqda`,
+    ownerMoneyTitle: `💵 Obyekt moliyasi`,
+    saveOwnerBtn: `Saqlash`,
+    finishSiteBtn: `✅ Ishni yakunlash`,
+    givePayTitle: `💸 Ishchiga pul / avans berish`,
+    workerLbl: `Ishchi`,
+    amountLbl: `Summa`,
+    savePayBtn: `💰 Pul berishni yozish`,
+    sitePaysTitle: `🧾 Berilgan pullar (Chek uchun bosing)`,
+    myPaysTitle: `🧾 Mening olgan pullarim (Chek uchun bosing)`,
+    noPays: `Hali pul berilmagan`,
+    workedDaysTitle: `📅 Ishlangan kunlar`,
+    workedPeopleTitle: `👷 Shu obyektta ishlaganlar`,
+    notesTitle: `💬 Izohlar`,
+    writeNotePh: `Izoh yozing...`,
+    sendBtn: `Yozish`,
+    arrivalLbl: `Kelgan vaqt`,
+    leaveLbl: `Ketgan vaqt`,
+    receiptTitle: `BANK CHEKI`,
+    downloadPngBtn: `⬇ PNG chekni yuklash`,
+    nav: [
+      ['home','🏠','Bosh'],
+      ['sites','🏗','Obyekt'],
+      ['workers','👷','Ishchilar'],
+      ['stats','📈','Statistika'],
+      ['history','🕒','Tarix'],
+      ['chat','💬','Chat'],
+      ['settings','⚙','Nastroyka'],
+      ['admin','🛡','Admin']
+    ]
+  },
+  ru: {
+    title: `MANAS TEPLO KG`,
+    hdrSub: `Сервис отопления — Объекты, Табель и Авансы`,
+    authSub: `Сервис отопления`,
+    guest: `Гость`,
+    cloudConnecting: `☁ Подключение к облаку...`,
+    tabLogin: `🔑 Вход`,
+    tabReg: `📝 Регистрация`,
+    loginId: `Email или @Nick`,
+    loginPass: `Пароль`,
+    emailLbl: `Email`,
+    passMinLbl: `Пароль (минимум 6 символов)`,
+    regHint: `ℹ <b>tohir.yusupov792@gmail.com</b> автоматически станет <b>Админом</b>. Остальные аккаунты подтверждает только <b>Админ</b>.`,
+    loginBtn: `🔑 Войти`,
+    regBtn: `📝 Зарегистрироваться`,
+    logout: `🚪 Выход`,
+    homeTitle: `🏠 Главная`,
+    sitesTitle: `🏗 Объекты`,
+    workersTitle: `👷 Статистика рабочих`,
+    statsTitle: `📈 Статистика`,
+    historyTitle: `🕒 История`,
+    chatTitle: `💬 Чат`,
+    settingsTitle: `⚙ Настройки`,
+    adminTitle: `🛡 Админ`,
+    workBoxTitle: `▶ Начать / Завершить работу`,
+    siteSelectLbl: `Выберите объект`,
+    startWorkBtn: `▶ Начать работу`,
+    finishWorkBtn: `✔ Завершить сегодняшний день`,
+    miniStatTitle: `📊 Мини-статистика (Получено за период)`,
+    fromLbl: `С`,
+    toLbl: `По`,
+    rangePaidLbl: `Получено за период`,
+    rangeDaysLbl: `Отработано дней`,
+    activeStatus: `✓ В работе`,
+    startedAtLbl: `Начало`,
+    elapsedLbl: `В работе`,
+    idleStatus: `⏸ Сейчас не работаете`,
+    idleSub: `Нажмите «Начать работу» ниже, чтобы отметить время`,
+    noActiveSite: `Нет активных объектов`,
+    noRangePaid: `За выбранный период выплат нет`,
+    dateLbl: `Дата`,
+    sumLbl: `сум`,
+    daysWord: `дн.`,
+    hoursWord: `ч.`,
+    createSiteTitle: `➕ Добавить объект`,
+    siteNameLbl: `Название объекта *`,
+    siteStartLbl: `Дата начала`,
+    siteOwnerLbl: `Имя владельца (необязательно)`,
+    sitePhoneLbl: `Телефон владельца (необязательно)`,
+    siteEarnedLbl: `Получено с объекта (сум)`,
+    siteStatusLbl: `Статус`,
+    statusActive: `🔥 В работе`,
+    statusDone: `✅ Завершён`,
+    addSiteBtn: `➕ Добавить`,
+    sitesListTitle: `📋 Список объектов`,
+    presetLbl: `Период`,
+    presetCustom: `Диапазон дат`,
+    presetWeek: `Неделя (7 дней)`,
+    presetMonth: `Месяц (30 дней)`,
+    presetYear: `Год (365 дней)`,
+    workerPickLbl: `Выберите сотрудника`,
+    workedHoursLbl: `Отработано часов`,
+    receivedMoneyLbl: `Получено средств`,
+    searchNickLbl: `Поиск напарника по @nick`,
+    pickPeerTitle: `Выберите собеседника`,
+    followBtn: `⭐ Подписаться`,
+    followingBtn: `✔ Подписаны`,
+    msgPlaceholder: `Напишите сообщение...`,
+    avatarLbl: `Фото профиля`,
+    fullNameLbl: `Имя Фамилия`,
+    phoneLbl: `Номер телефона`,
+    nickLbl: `Уникальный @Nick (1 раз)`,
+    langLbl: `Язык / Til`,
+    saveProfileBtn: `💾 Сохранить профиль`,
+    admCreateTitle: `➕ Создать аккаунт через Админа`,
+    roleLbl: `Роль`,
+    createAccBtn: `➕ Создать аккаунт`,
+    pendingTitle: `⏳ Ожидают подтверждения`,
+    allUsersTitle: `👥 Все аккаунты`,
+    cloudTitle: `☁ Облако (Firebase Firestore — Realtime)`,
+    admCloudHint: `Проект: <b>manas-teplo-2004</b> · Все устройства синхронизируются в реальном времени (onSnapshot).`,
+    pushLocalBtn: `⬆ Загрузить локальные данные в облако`,
+    closeBtn: `Закрыть`,
+    saveBtn: `Сохранить`,
+    historyEmpty: `История пуста`,
+    siteEmpty: `Объектов нет`,
+    nowLbl: `Сейчас`,
+    receiptLbl: `PNG чек`,
+    noteLbl: `Комментарий`,
+    noWorkInRange: `За выбранный период работ не найдено`,
+    totalReceivedLbl: `Всего получено`,
+    workedSitesLbl: `Отработано объектов`,
+    sitePaidLbl: `Получено с этого объекта`,
+    noPeerFound: `Собеседник не найден`,
+    noMsgs: `Сообщений нет`,
+    noPending: `Ожидающих подтверждения нет`,
+    startedLbl: `Начато`,
+    durationLbl: `Длительность`,
+    statusLbl: `Статус`,
+    activeWorkersLbl: `В работе сейчас`,
+    fromOwnerLbl: `От владельца`,
+    paidLbl: `Выплачено`,
+    remLbl: `Остаток`,
+    statusActiveShort: `В работе`,
+    statusDoneShort: `Завершён`,
+    noneLbl: `Нет`,
+    finishModalTitle: `Подтверждение завершения`,
+    finishModalBody: `Подтверждаете завершение сегодняшней работы на объекте?`,
+    workStartedToast: `▶ Работа начата!`,
+    workFinishedToast: `✔ Работа завершена`,
+    siteAddedToast: `🏗 Объект добавлен`,
+    payoutSavedToast: `💰 Выплата записана!`,
+    noteAddedToast: `Комментарий добавлен`,
+    noteDeletedToast: `🗑 Комментарий удалён`,
+    liveNowTitle: `🟢 Сейчас работают на объекте`,
+    ownerMoneyTitle: `💵 Финансы объекта`,
+    saveOwnerBtn: `Сохранить`,
+    finishSiteBtn: `✅ Завершить объект`,
+    givePayTitle: `💸 Выдать оплату / аванс`,
+    workerLbl: `Сотрудник`,
+    amountLbl: `Сумма`,
+    savePayBtn: `💰 Записать выплату`,
+    sitePaysTitle: `🧾 Выплаты (нажмите для чека)`,
+    myPaysTitle: `🧾 Мои выплаты (нажмите для чека)`,
+    noPays: `Выплат пока нет`,
+    workedDaysTitle: `📅 Отработанные дни`,
+    workedPeopleTitle: `👷 Работали на объекте`,
+    notesTitle: `💬 Комментарии`,
+    writeNotePh: `Напишите комментарий...`,
+    sendBtn: `Отправить`,
+    arrivalLbl: `Приход`,
+    leaveLbl: `Уход`,
+    receiptTitle: `БАНКОВСКИЙ ЧЕК`,
+    downloadPngBtn: `⬇ Скачать PNG чек`,
+    nav: [
+      ['home','🏠','Главная'],
+      ['sites','🏗','Объекты'],
+      ['workers','👷','Рабочие'],
+      ['stats','📈','Статистика'],
+      ['history','🕒','История'],
+      ['chat','💬','Чат'],
+      ['settings','⚙','Настройки'],
+      ['admin','🛡','Админ']
+    ]
+  }
+};
+
+function today() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function daysAgo(n) {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function nowHM() {
+  return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+}
+function fmt(n) {
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  return (Math.round(Number(n) || 0)).toLocaleString('ru-RU') + ' ' + d.sumLbl;
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function toast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function emptyDB() {
+  return {
+    lang: 'uz',
+    currentUserId: null,
+    users: [],
+    sites: [],
+    sessions: [],
+    payouts: [],
+    messages: [],
+    siteNotes: []
+  };
+}
+
+let db = loadDB();
+let activeTab = 'home';
+let selectedChatPeerId = null;
+
+function loadDB() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+    if (raw && typeof raw === 'object') return Object.assign(emptyDB(), raw);
+  } catch (e) {}
+  return emptyDB();
+}
+function saveLocal() {
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+}
+
+function sanitizeDocId(raw) {
+  const s = String(raw || '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120);
+  return s || ('doc_' + Date.now());
+}
+
+function sanitizeCloudPayload(item) {
+  if (!item || typeof item !== 'object') return item;
+  const copy = Object.assign({}, item);
+  if (typeof copy.avatar === 'string' && copy.avatar.length > 350000) {
+    copy.avatar = '';
+  }
+  return copy;
+}
+
+async function cloudSet(col, item) {
+  if (!fsDb || !item || !item.id) return false;
+  try {
+    const docId = sanitizeDocId(item.id);
+    const payload = sanitizeCloudPayload(item);
+    await fsDb.collection(col).doc(docId).set(payload, { merge: true });
+    setCloudBadge('☁ Sync ✔');
+    return true;
+  } catch (e) {
+    const code = e && e.code ? e.code : 'error';
+    setCloudBadge('☁ Err: ' + code);
+    toast(`⚠ Bulut xatosi: ${code}`);
+    return false;
+  }
+}
+
+async function pushAllLocalToCloud() {
+  if (!fsDb) return toast(`Firebase ulanmagan`);
+  toast(`⏳ Bulutga yuklanmoqda...`);
+  try {
+    const cols = ['users', 'sites', 'sessions', 'payouts', 'messages', 'siteNotes'];
+    for (const c of cols) {
+      const arr = Array.isArray(db[c]) ? db[c] : [];
+      for (const item of arr) {
+        if (item && item.id) {
+          await fsDb.collection(c).doc(sanitizeDocId(item.id)).set(sanitizeCloudPayload(item), { merge: true });
+        }
+      }
+    }
+    setCloudBadge('☁ Sync ✔');
+    toast(`✔ Barcha ma'lumotlar bulutga yuklandi!`);
+  } catch (e) {
+    setCloudBadge('☁ Err: ' + (e.code || 'rules'));
+    toast(`⚠ Xato: ${e.code || e.message}`);
+  }
+}
+
+function listenCloudCollections() {
+  if (!fsDb) return;
+  const cols = ['users', 'sites', 'sessions', 'payouts', 'messages', 'siteNotes'];
+  cols.forEach(col => {
+    fsDb.collection(col).onSnapshot(snap => {
+      cloudReady = true;
+      setCloudBadge('☁ Jonli Sync ✔');
+      const remoteArr = [];
+      snap.forEach(doc => {
+        const d = doc.data();
+        if (d) {
+          if (!d.id) d.id = doc.id;
+          remoteArr.push(d);
+        }
+      });
+      if (remoteArr.length > 0 || snap.metadata.fromCache === false || col === 'siteNotes') {
+        db[col] = remoteArr;
+        saveLocal();
+        if (me()) {
+          const cur = me();
+          $('hdrUser').textContent = `👤 ${cur.name} (@${cur.nick})`;
+          $('hdrRole').textContent = `Rol: ${cur.role.toUpperCase()}`;
+          renderNav();
+          renderAll();
+        }
+      }
+    }, err => {
+      setCloudBadge('☁ Err: ' + (err.code || 'permission'));
+    });
+  });
+}
+
+function me() {
+  return db.users.find(u => u.id === db.currentUserId) || null;
+}
+function isAdminOrChef(u = me()) {
+  return !!(u && (u.role === 'admin' || u.role === 'chef'));
+}
+function isAdmin(u = me()) {
+  return !!(u && u.role === 'admin');
+}
+function cleanNick(raw) {
+  return String(raw || '').trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9_]/g, '');
+}
+function isNickTaken(nick, excludeUid = null) {
+  if (!nick) return false;
+  return db.users.some(u => u.id !== excludeUid && cleanNick(u.nick) === nick);
+}
+
+function applyLanguageUI() {
+  const l = (db.lang === 'ru') ? 'ru' : 'uz';
+  const d = LANG_DICT[l];
+  if ($('authLangUz')) $('authLangUz').className = l === 'uz' ? 'btn small' : 'btn light small';
+  if ($('authLangRu')) $('authLangRu').className = l === 'ru' ? 'btn small' : 'btn light small';
+  if ($('setLang')) $('setLang').value = l;
+  if ($('hdrSub')) $('hdrSub').textContent = d.hdrSub;
+  if ($('authSubTxt')) $('authSubTxt').textContent = d.authSub;
+  if ($('tabLogin')) $('tabLogin').textContent = d.tabLogin;
+  if ($('tabReg')) $('tabReg').textContent = d.tabReg;
+  if ($('lblLoginId')) $('lblLoginId').textContent = d.loginId;
+  if ($('lblLoginPass')) $('lblLoginPass').textContent = d.loginPass;
+  if ($('btnDoLogin')) $('btnDoLogin').textContent = d.loginBtn;
+  if ($('btnDoReg')) $('btnDoReg').textContent = d.regBtn;
+  const logoutBtn = document.querySelector('header .pill button');
+  if (logoutBtn) logoutBtn.textContent = d.logout;
+
+  const h = (id, txt) => { const el = document.querySelector(`#${id} h2`); if (el) el.textContent = txt; };
+  h('sec-home', d.homeTitle);
+  h('sec-sites', d.sitesTitle);
+  h('sec-workers', d.workersTitle);
+  h('sec-stats', d.statsTitle);
+  h('sec-history', d.historyTitle);
+  h('sec-chat', d.chatTitle);
+  h('sec-settings', d.settingsTitle);
+  h('sec-admin', d.adminTitle);
+
+  const setT = (id, val) => { if ($(id)) $(id).textContent = val; };
+  setT('lblWorkBoxTitle', d.workBoxTitle);
+  setT('lblSiteSelect', d.siteSelectLbl);
+  setT('btnStartWork', d.startWorkBtn);
+  setT('btnFinishWork', d.finishWorkBtn);
+  setT('lblMiniStatTitle', d.miniStatTitle);
+  setT('lblRangePaid', d.rangePaidLbl);
+  setT('lblRangeDays', d.rangeDaysLbl);
+  setT('lblCreateSiteTitle', d.createSiteTitle);
+  setT('btnAddSite', d.addSiteBtn);
+  setT('lblSitesListTitle', d.sitesListTitle);
+  setT('btnSaveProfile', d.saveProfileBtn);
+  setT('btnAdmCreate', d.createAccBtn);
+  setT('btnPushLocal', d.pushLocalBtn);
+  setT('btnModalClose', d.closeBtn);
+  setT('modalSaveBtn', d.saveBtn);
+  if ($('chatInput')) $('chatInput').placeholder = d.msgPlaceholder;
+  document.querySelectorAll('label').forEach(lbl => {
+    const t = lbl.textContent.trim();
+    if (t === 'Dan' || t === 'С') lbl.textContent = d.fromLbl;
+    else if (t === 'Gacha' || t === 'По') lbl.textContent = d.toLbl;
+    else if (t.startsWith('Obyekt nomi') || t.startsWith('Название объекта')) lbl.textContent = d.siteNameLbl;
+    else if (t.startsWith('Boshlangan sana') || t.startsWith('Дата начала')) lbl.textContent = d.siteStartLbl;
+    else if (t.startsWith('Egasining ismi') || t.startsWith('Имя владельца')) lbl.textContent = d.siteOwnerLbl;
+    else if (t.startsWith('Egasining nomeri') || t.startsWith('Телефон владельца')) lbl.textContent = d.sitePhoneLbl;
+    else if (t.startsWith('Obyektdan olingan') || t.startsWith('Получено с объекта')) lbl.textContent = d.siteEarnedLbl;
+    else if (t === 'Holati' || t === 'Статус') lbl.textContent = d.siteStatusLbl;
+    else if (t === 'Profil rasmi' || t === 'Фото профиля') lbl.textContent = d.avatarLbl;
+    else if (t === 'Ism Familiya' || t === 'Имя Фамилия') lbl.textContent = d.fullNameLbl;
+    else if (t === 'Telefon nomer' || t === 'Номер телефона') lbl.textContent = d.phoneLbl;
+    else if (t.startsWith('Unikal @Nick') || t.startsWith('Уникальный @Nick')) lbl.textContent = d.nickLbl;
+    else if (t.startsWith('Til / Язык') || t.startsWith('Язык / Til')) lbl.textContent = d.langLbl;
+  });
+  if ($('regHint')) $('regHint').innerHTML = d.regHint;
+  if ($('admCloudHint')) $('admCloudHint').innerHTML = d.admCloudHint;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (d[k] !== undefined) el.textContent = d[k];
+  });
+  const stSel = $('siteStatus');
+  if (stSel && stSel.options.length >= 2) {
+    stSel.options[0].textContent = d.statusActive;
+    stSel.options[1].textContent = d.statusDone;
+  }
+  const wp = $('workerPreset');
+  if (wp && wp.options.length >= 4) {
+    wp.options[0].textContent = d.presetCustom;
+    wp.options[1].textContent = d.presetWeek;
+    wp.options[2].textContent = d.presetMonth;
+    wp.options[3].textContent = d.presetYear;
+  }
+}
+
+function setLang(l) {
+  db.lang = (l === 'ru') ? 'ru' : 'uz';
+  try { localStorage.setItem(LANG_KEY, db.lang); } catch (e) {}
+  saveLocal();
+  applyLanguageUI();
+  renderNav();
+  if (me()) renderAll();
+}
+
+function switchAuthTab(mode) {
+  if ($('authMsg')) $('authMsg').textContent = '';
+  $('tabLogin').classList.toggle('active', mode === 'login');
+  $('tabReg').classList.toggle('active', mode === 'register');
+  $('loginBox').classList.toggle('hidden', mode !== 'login');
+  $('regBox').classList.toggle('hidden', mode !== 'register');
+}
+
+async function fetchUsersDirect() {
+  if (!fsDb) return;
+  try {
+    const snap = await fsDb.collection('users').get();
+    const list = [];
+    snap.forEach(doc => {
+      const d = doc.data();
+      if (d) {
+        if (!d.id) d.id = doc.id;
+        list.push(d);
+      }
+    });
+    if (list.length > 0) {
+      db.users = list;
+      saveLocal();
+    }
+    setCloudBadge('☁ Sync ✔');
+  } catch (e) {
+    setCloudBadge('☁ Err: ' + (e.code || 'rules'));
+  }
+}
+
+async function doRegister() {
+  const name = ($('regName').value || '').trim();
+  const nick = cleanNick($('regNick').value);
+  const email = ($('regEmail').value || '').trim().toLowerCase();
+  const pass = ($('regPass').value || '').trim();
+  if (!name || !email || pass.length < 6) {
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `Ism, email va kamida 6 belgili parol kiriting.`;
+    return;
+  }
+
+  $('btnDoReg').disabled = true;
+  await fetchUsersDirect();
+
+  if (db.users.some(u => (u.email || '').toLowerCase() === email)) {
+    $('btnDoReg').disabled = false;
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `Bu email allaqachon ro'yxatdan o'tgan.`;
+    return;
+  }
+  if (nick && isNickTaken(nick)) {
+    $('btnDoReg').disabled = false;
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `Bu @${nick} band qilingan.`;
+    return;
+  }
+
+  const isRootAdmin = email === SUPER_ADMIN_EMAIL;
+  const user = {
+    id: 'u_' + Date.now(),
+    name,
+    nick: nick || ('user_' + String(Date.now()).slice(-4)),
+    email,
+    pass,
+    phone: '',
+    avatar: '',
+    role: isRootAdmin ? 'admin' : 'worker',
+    approved: isRootAdmin ? true : false,
+    blocked: false,
+    following: [],
+    createdAt: today()
+  };
+
+  db.users.push(user);
+  saveLocal();
+  const savedOk = await cloudSet('users', user);
+  $('btnDoReg').disabled = false;
+
+  if (!savedOk) {
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `⚠ Bulutga yozilmadi! Firestore Rules ochiq ekanini tekshiring.`;
+    return;
+  }
+
+  if (isRootAdmin) {
+    db.currentUserId = user.id;
+    saveLocal();
+    bootSession();
+    toast(`👑 Admin akkaunti ochildi!`);
+  } else {
+    $('authMsg').style.color = 'var(--ok)';
+    $('authMsg').textContent = `✔ Ro'yxatdan o'tdingiz! So'rov Admin paneliga yuborildi — tasdiqlangach kira olasiz.`;
+    switchAuthTab('login');
+    $('loginId').value = email;
+  }
+}
+
+async function doLogin() {
+  const idVal = ($('loginId').value || '').trim().toLowerCase().replace(/^@+/, '');
+  const pass = ($('loginPass').value || '').trim();
+  if (!idVal || !pass) {
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `Email/@Nick va parolni kiriting.`;
+    return;
+  }
+
+  $('btnDoLogin').disabled = true;
+  await fetchUsersDirect();
+  $('btnDoLogin').disabled = false;
+
+  const u = db.users.find(x => ((x.email || '').toLowerCase() === idVal || cleanNick(x.nick) === idVal) && x.pass === pass);
+  if (!u) {
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `Login/Email yoki parol noto'g'ri.`;
+    return;
+  }
+  if (u.blocked) {
+    $('authMsg').style.color = 'var(--hot)';
+    $('authMsg').textContent = `⛔ Akkaunt bloklangan.`;
+    return;
+  }
+  if ((u.email || '').toLowerCase() !== SUPER_ADMIN_EMAIL && !u.approved) {
+    $('authMsg').style.color = 'var(--warn)';
+    $('authMsg').textContent = `⏳ Admin hali tasdiqlamagan.`;
+    return;
+  }
+  db.currentUserId = u.id;
+  saveLocal();
+  bootSession();
+  toast(`✔ Xush kelibsiz, ${u.name}`);
+}
+
+function doLogout() {
+  db.currentUserId = null;
+  saveLocal();
+  $('authGate').classList.remove('hidden');
+}
+
+function renderNav() {
+  const u = me();
+  if (!u) return;
+  const t = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const items = t.nav.filter(([id]) => id === 'admin' ? isAdmin(u) : true);
+  $('mainNav').innerHTML = items.map(([id, ic, lbl]) =>
+    `<button type="button" class="${activeTab === id ? 'active' : ''}" onclick="goTab('${id}')"><span>${ic}</span>${lbl}</button>`
+  ).join('');
+}
+
+function goTab(id) {
+  if (id === 'admin' && !isAdmin()) id = 'home';
+  activeTab = id;
+  ['home','sites','workers','stats','history','chat','settings','admin'].forEach(sec => {
+    $('sec-' + sec).classList.toggle('hidden', sec !== id);
+  });
+  renderNav();
+  renderAll();
+}
+
+function renderHeaderAvatar(u) {
+  if (!$('hdrAvatar')) return;
+  $('hdrAvatar').innerHTML = (u && u.avatar) ? `<img src="${u.avatar}">` : '🔥❄';
+}
+
+function bootSession() {
+  const u = me();
+  if (!u) {
+    $('authGate').classList.remove('hidden');
+    return;
+  }
+  $('authGate').classList.add('hidden');
+  $('hdrUser').textContent = `${u.name} (@${u.nick})`;
+  renderHeaderAvatar(u);
+  $('createSiteCard').classList.toggle('hidden', !isAdminOrChef(u));
+  $('workerPickWrap').classList.toggle('hidden', !isAdminOrChef(u));
+  goTab('home');
+}
+
+function calcElapsedHours(startHM) {
+  if (!startHM) return 0;
+  const [sh, sm] = startHM.split(':').map(Number);
+  const now = new Date();
+  const mins = (now.getHours() * 60 + now.getMinutes()) - (sh * 60 + sm);
+  return Math.max(0, Math.round((mins / 60) * 10) / 10);
+}
+
+async function startWorkOnSelectedSite() {
+  const u = me();
+  if (!u) return;
+  const siteId = $('homeSiteSelect').value;
+  if (!siteId) return toast(`Avval obyekt tanlang`);
+  if (db.sessions.some(s => s.userId === u.id && !s.endTime)) {
+    return toast(`Sizda ochiq ish bor, avval tugating`);
+  }
+  const sess = {
+    id: 's_' + Date.now(),
+    userId: u.id,
+    userName: u.name,
+    siteId,
+    date: today(),
+    startTime: nowHM(),
+    endTime: '',
+    hours: 0
+  };
+  db.sessions.unshift(sess);
+  saveLocal();
+  await cloudSet('sessions', sess);
+  renderAll();
+  toast((LANG_DICT[db.lang]||LANG_DICT.uz).workStartedToast);
+}
+
+async function confirmFinishTodayWork() {
+  const u = me();
+  if (!u) return;
+  const openSess = db.sessions.find(s => s.userId === u.id && !s.endTime);
+  if (!openSess) return toast(`Ochiq ish topilmadi`);
+  const st = db.sites.find(x => x.id === openSess.siteId);
+  const d = LANG_DICT[db.lang]||LANG_DICT.uz;
+  $('modalTitle').textContent = d.finishModalTitle;
+  $('modalBody').innerHTML = `<p><b>${esc(st ? st.name : '')}</b> — ${d.finishModalBody}</p>`;
+  $('modalSaveBtn').onclick = async () => {
+    openSess.endTime = nowHM();
+    const [sh, sm] = openSess.startTime.split(':').map(Number);
+    const [eh, em] = openSess.endTime.split(':').map(Number);
+    const diff = ((eh * 60 + em) - (sh * 60 + sm)) / 60;
+    openSess.hours = Math.max(0.5, Math.round(diff * 10) / 10);
+    saveLocal();
+    await cloudSet('sessions', openSess);
+    closeModal();
+    renderAll();
+    toast(`${(LANG_DICT[db.lang]||LANG_DICT.uz).workFinishedToast} (${openSess.hours} ${(LANG_DICT[db.lang]||LANG_DICT.uz).hoursWord})`);
+  };
+  $('modalBg').classList.remove('hidden');
+}
+
+async function addSite() {
+  if (!isAdminOrChef()) return;
+  const name = ($('siteName').value || '').trim();
+  if (!name) return toast(`Obyekt nomini kiriting`);
+  const site = {
+    id: 'ob_' + Date.now(),
+    name,
+    startDate: $('siteStart').value || today(),
+    ownerName: ($('siteOwner').value || '').trim(),
+    ownerPhone: ($('sitePhone').value || '').trim(),
+    earned: Number($('siteEarned').value) || 0,
+    status: $('siteStatus').value || 'active'
+  };
+  db.sites.unshift(site);
+  $('siteName').value = '';
+  $('siteOwner').value = '';
+  $('sitePhone').value = '';
+  $('siteEarned').value = '0';
+  saveLocal();
+  await cloudSet('sites', site);
+  renderAll();
+  toast((LANG_DICT[db.lang]||LANG_DICT.uz).siteAddedToast);
+}
+
+function makeReceiptNo(p) {
+  const digits = String((p && p.id) || Date.now()).replace(/\D/g, '').slice(-6).padStart(6, '0');
+  return '#MT-' + digits;
+}
+
+function openReceiptModal(payoutId) {
+  const p = db.payouts.find(x => x.id === payoutId);
+  if (!p) return;
+  const wu = db.users.find(x => x.id === p.userId);
+  const st = db.sites.find(x => x.id === p.siteId);
+  const rcpNo = makeReceiptNo(p);
+  const amtText = (Math.round(Number(p.amount) || 0)).toLocaleString('ru-RU') + ' сом';
+  const giver = p.givenByName || 'Администратор';
+  const receiver = wu ? wu.name : p.userId;
+  const siteName = st ? st.name : '—';
+  const dtStr = (p.date || '') + (p.time ? ' · ' + p.time : '');
+  const noteStr = p.note ? p.note : 'Выплата по объекту';
+
+  $('modalTitle').textContent = 'Онлайн чек';
+  $('modalBody').innerHTML = `
+    <div class="mtk-receipt">
+      <div class="mtk-rcp-head">
+        <div class="mtk-rcp-check">✓</div>
+        <div class="mtk-rcp-title">MANAS TEPLO KG · ОНЛАЙН ЧЕК</div>
+        <div class="mtk-rcp-sub">Перевод средств успешно выполнен</div>
+      </div>
+      <div class="mtk-rcp-amtbox">
+        <small>ПЕРЕВЕДЁННАЯ СУММА</small>
+        <b>${esc(amtText)}</b>
+      </div>
+      <div class="mtk-rcp-body">
+        <div class="mtk-rcp-row"><span>Статус:</span><b class="mtk-rcp-ok">✅ Успешно переведено</b></div>
+        <div class="mtk-rcp-row"><span>Отправитель:</span><b>${esc(giver)}</b></div>
+        <div class="mtk-rcp-row"><span>Получатель:</span><b>${esc(receiver)}</b></div>
+        <div class="mtk-rcp-row"><span>Объект:</span><b>${esc(siteName)}</b></div>
+        <div class="mtk-rcp-row"><span>Дата и время:</span><b>${esc(dtStr)}</b></div>
+        <div class="mtk-rcp-row"><span>Номер чека:</span><b>${esc(rcpNo)}</b></div>
+        <div class="mtk-rcp-row"><span>Комментарий:</span><b>${esc(noteStr)}</b></div>
+      </div>
+      <div class="mtk-rcp-foot">⚡ MANAS TEPLO KG — Автоматический электронный чек</div>
+    </div>
+    <button type="button" class="btn ok full" style="margin-top:12px" onclick="openReceiptModal('${p.id}')">⬇ Скачать чек (PNG)</button>
+  `;
+  $('modalSaveBtn').classList.add('hidden');
+  $('modalBg').classList.remove('hidden');
+}
+
+function openDaySessionModal(userId, siteId, dayStr) {
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const wu = db.users.find(x => x.id === userId);
+  const st = db.sites.find(x => x.id === siteId);
+  const daySess = db.sessions.filter(x => x.userId === userId && x.siteId === siteId && x.date === dayStr);
+  const totalHrs = daySess.reduce((a, b) => a + (+b.hours || calcElapsedHours(b.startTime)), 0);
+  $('modalTitle').textContent = `📅 ${dayStr}`;
+  $('modalBody').innerHTML = `
+    <div class="meta"><b>${esc(wu ? wu.name : '')}</b> · <b>${esc(st ? st.name : '')}</b> · <b>${Math.round(totalHrs*10)/10} ${d.hoursWord}</b></div>
+    <div style="margin-top:8px">${daySess.map(s => `
+      <div class="item-box">
+        <div class="item-top"><b>${d.arrivalLbl}: ${esc(s.startTime)}</b><span class="tag ${s.endTime ? 'ok' : 'hot'}">${s.endTime ? (d.leaveLbl + ': ' + esc(s.endTime)) : d.statusActiveShort}</span></div>
+        <div class="meta">${d.workedHoursLbl}: <b>${s.hours || calcElapsedHours(s.startTime)} ${d.hoursWord}</b></div>
+      </div>
+    `).join('')}</div>
+  `;
+  $('modalSaveBtn').classList.add('hidden');
+  $('modalBg').classList.remove('hidden');
+}
+
+function openSiteModal(siteId) {
+  const s = db.sites.find(x => x.id === siteId);
+  if (!s) return;
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const u = me();
+  const adminChef = isAdminOrChef(u);
+  const sitePays = db.payouts.filter(p => p.siteId === s.id);
+  const visiblePays = adminChef ? sitePays : sitePays.filter(p => u && p.userId === u.id);
+  const totalPaidSite = sitePays.reduce((a, b) => a + (+b.amount || 0), 0);
+  const workersOptions = db.users.map(usr => `<option value="${usr.id}">${esc(usr.name)} (@${esc(usr.nick)})</option>`).join('');
+
+  const d0 = new Date(s.startDate || today());
+  const d1 = new Date(s.endDate || today());
+  const durationDays = Math.max(1, Math.round((d1 - d0) / 86400000) + 1);
+  const remFromOwner = (Number(s.earned) || 0) - totalPaidSite;
+  const notes = (db.siteNotes || []).filter(n => n.siteId === s.id);
+
+  const liveSess = db.sessions.filter(ws => ws.siteId === s.id && !ws.endTime);
+  const liveNames = [...new Set(liveSess.map(ws => ws.userName))];
+
+  $('modalTitle').textContent = `${s.name}`;
+  $('modalBody').innerHTML = `
+    ${liveNames.length ? `<div class="live-banner"><span>${d.liveNowTitle}</span><b>${esc(liveNames.join(', '))}</b></div>` : ''}
+    <div class="meta">
+      ${d.startedLbl}: <b>${esc(s.startDate)}</b> · ${d.durationLbl}: <b>${durationDays} ${d.daysWord}</b> · ${d.statusLbl}: <b>${s.status === 'active' ? d.statusActiveShort : d.statusDoneShort}</b>
+      ${s.ownerName ? `<br>${d.siteOwnerLbl}: <b>${esc(s.ownerName)}</b>` : ''}
+    </div>
+
+    ${adminChef ? `
+      <div class="fin-card">
+        <b>${d.ownerMoneyTitle}</b>
+        <div class="fin-grid">
+          <div class="fin-cell"><small>${d.fromOwnerLbl}</small><b>${fmt(s.earned)}</b></div>
+          <div class="fin-cell"><small>${d.paidLbl}</small><b>${fmt(totalPaidSite)}</b></div>
+          <div class="fin-cell"><small>${d.remLbl}</small><b>${fmt(remFromOwner)}</b></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div><input id="mOwnerReceived" type="number" min="0" value="${Number(s.earned) || 0}"></div>
+          <div><button type="button" class="btn cold full" onclick="saveOwnerPayment('${s.id}')">${d.saveOwnerBtn}</button></div>
+        </div>
+        ${s.status !== 'done' ? `<button type="button" class="btn ok full" style="margin-top:8px" onclick="finishSiteCompletely('${s.id}')">${d.finishSiteBtn}</button>` : ''}
+      </div>
+    ` : ''}
+
+    <div class="row" style="margin-top:8px">
+      <div><label>${d.fromLbl}</label><input id="mSiteFrom" type="date" value="${s.startDate}" onchange="renderSiteModalWorkers('${s.id}')"></div>
+      <div><label>${d.toLbl}</label><input id="mSiteTo" type="date" value="${today()}" onchange="renderSiteModalWorkers('${s.id}')"></div>
+    </div>
+    <div id="mSiteWorkersBox" style="margin-top:8px"></div>
+
+    ${adminChef ? `
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+      <h3>${d.givePayTitle}</h3>
+      <label>${d.workerLbl}</label>
+      <select id="mPayUser">${workersOptions}</select>
+      <div class="row">
+        <div><label>${d.amountLbl}</label><input id="mPayAmt" type="number" min="1"></div>
+        <div><label>${d.dateLbl}</label><input id="mPayDate" type="date" value="${today()}"></div>
+      </div>
+      <label>${d.noteLbl}</label><input id="mPayNote" placeholder="${d.noteLbl}">
+      <button type="button" class="btn ok full" style="margin-top:8px" onclick="saveSitePayout('${s.id}')">${d.savePayBtn}</button>
+    ` : ''}
+
+    <h3 style="margin-top:12px">${adminChef ? d.sitePaysTitle : d.myPaysTitle}</h3>
+    <div>${visiblePays.length ? visiblePays.map(p => {
+      const wu = db.users.find(x => x.id === p.userId);
+      const rAmt = (Math.round(Number(p.amount)||0)).toLocaleString('ru-RU') + ' сом';
+      const giverName = p.givenByName || 'Админ';
+      const rcpLabel = adminChef ? `Переведено: ${esc(wu ? wu.name : p.userId)}` : `От: ${esc(giverName)}`;
+      return `<div class="pay-card-v2" onclick="openReceiptModal('${p.id}')">
+        <div class="pay-left">
+          <div class="pay-ic">💳</div>
+          <div style="min-width:0">
+            <div class="pay-title">${rcpLabel}</div>
+            <div class="pay-meta">${esc(p.date)}${p.time ? ' · ' + esc(p.time) : ''}${p.note ? ' · ' + esc(p.note) : ''}</div>
+          </div>
+        </div>
+        <div class="pay-right">
+          <div class="pay-amt">${esc(rAmt)}</div>
+          <span class="pay-badge">Открыть чек</span>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty">${d.noPays}</div>`}</div>
+
+    <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+    <h3>${d.notesTitle}</h3>
+    <div>${notes.length ? notes.map(n => {
+      const author = db.users.find(x => x.id === n.authorId);
+      const avHtml = (author && author.avatar) ? `<img src="${author.avatar}">` : '👤';
+      const nickTxt = n.authorNick ? ('@' + n.authorNick) : (n.authorName || 'user');
+      return `<div class="ig-comment">
+        <div class="ig-av">${avHtml}</div>
+        <div class="ig-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <div><span class="ig-nick">${esc(nickTxt)}</span><span class="ig-time">${esc(n.date)} ${esc(n.time || '')}</span></div>
+            ${adminChef ? `<button type="button" class="btn red-soft small" style="padding:2px 6px;font-size:10px" onclick="event.stopPropagation();deleteSiteNote('${n.id}','${s.id}')">🗑</button>` : ''}
+          </div>
+          <div class="ig-text">${esc(n.text)}</div>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty">${d.noMsgs}</div>`}</div>
+    <div class="row" style="margin-top:8px;grid-template-columns:1fr auto"><input id="mSiteNoteInput" placeholder="${d.writeNotePh}"><button type="button" class="btn cold" onclick="addSiteNote('${s.id}')">${d.sendBtn}</button></div>
+  `;
+  $('modalSaveBtn').classList.add('hidden');
+  renderSiteModalWorkers(s.id);
+  $('modalBg').classList.remove('hidden');
+}
+
+function renderSiteModalWorkers(siteId) {
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const u = me();
+  if (!u) return;
+  const adminChef = isAdminOrChef(u);
+  const f = $('mSiteFrom')?.value || '2000-01-01';
+  const t = $('mSiteTo')?.value || '2999-12-31';
+  const sess = db.sessions.filter(x => x.siteId === siteId && x.date >= f && x.date <= t);
+
+  if (!adminChef) {
+    const myDays = [...new Set(sess.filter(x => x.userId === u.id).map(x => x.date))].sort().reverse();
+    $('mSiteWorkersBox').innerHTML = `<h3>${d.workedDaysTitle}</h3>` + (myDays.length ? myDays.map(dayStr => {
+      const daySess = sess.filter(x => x.userId === u.id && x.date === dayStr);
+      const hrs = Math.round(daySess.reduce((a, b) => a + (+b.hours || calcElapsedHours(b.startTime)), 0) * 10) / 10;
+      const isLive = daySess.some(x => !x.endTime);
+      return `<div class="item-box ${isLive ? 'hot-border' : ''}" onclick="openDaySessionModal('${u.id}','${siteId}','${dayStr}')"><div class="item-top"><b>📅 ${dayStr}</b><span class="tag ${isLive ? 'ok' : ''}">${isLive ? d.statusActiveShort : (hrs + ' ' + d.hoursWord)}</span></div></div>`;
+    }).join('') : `<div class="empty">${d.noWorkInRange}</div>`);
+    return;
+  }
+
+  const byUser = {};
+  sess.forEach(x => {
+    if (!byUser[x.userId]) byUser[x.userId] = { userId: x.userId, name: x.userName, days: new Set(), hours: 0, live: false, startTime: x.startTime };
+    byUser[x.userId].days.add(x.date);
+    byUser[x.userId].hours += (+x.hours || calcElapsedHours(x.startTime));
+    if (!x.endTime) { byUser[x.userId].live = true; byUser[x.userId].startTime = x.startTime; }
+  });
+  const arr = Object.values(byUser);
+  $('mSiteWorkersBox').innerHTML = `<h3>${d.workedPeopleTitle}</h3>` + (arr.length ? arr.map(w => {
+    const paidForSite = db.payouts.filter(p => p.siteId === siteId && p.userId === w.userId).reduce((a, b) => a + (+b.amount || 0), 0);
+    return `
+      <div class="item-box ${w.live ? 'hot-border' : ''}" onclick="openWorkerSiteDetail('${w.userId}','${siteId}')">
+        <div class="item-top"><b>👷 ${esc(w.name)}</b><span class="tag ${w.live ? 'ok' : ''}">${w.live ? d.statusActiveShort : (w.days.size + ' ' + d.daysWord)}</span></div>
+        <div class="meta">${w.days.size} ${d.daysWord} · ${Math.round(w.hours * 10) / 10} ${d.hoursWord} · ${fmt(paidForSite)}</div>
+      </div>
+    `;
+  }).join('') : `<div class="empty">${d.noWorkInRange}</div>`);
+}
+
+function openWorkerSiteDetail(userId, siteId) {
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const wu = db.users.find(x => x.id === userId);
+  const st = db.sites.find(x => x.id === siteId);
+  const sess = db.sessions.filter(x => x.userId === userId && x.siteId === siteId);
+  const pays = db.payouts.filter(x => x.userId === userId && x.siteId === siteId);
+  const days = [...new Set(sess.map(x => x.date))].sort().reverse();
+  $('modalTitle').textContent = `👷 ${wu ? wu.name : ''} — ${st ? st.name : ''}`;
+  $('modalBody').innerHTML = `
+    <h3>${d.workedDaysTitle} (${days.length} ${d.daysWord})</h3>
+    <div>${days.length ? days.map(dayStr => {
+      const ds = sess.filter(x => x.date === dayStr);
+      const hrs = Math.round(ds.reduce((a, b) => a + (+b.hours || calcElapsedHours(b.startTime)), 0) * 10) / 10;
+      const isLive = ds.some(x => !x.endTime);
+      return `<div class="item-box ${isLive ? 'hot-border' : ''}" onclick="openDaySessionModal('${userId}','${siteId}','${dayStr}')"><div class="item-top"><b>📅 ${dayStr}</b><span class="tag ${isLive ? 'ok' : ''}">${isLive ? d.statusActiveShort : (hrs + ' ' + d.hoursWord)}</span></div></div>`;
+    }).join('') : `<div class="empty">${d.noWorkInRange}</div>`}</div>
+    <h3 style="margin-top:10px">${d.sitePaysTitle}</h3>
+    ${pays.length ? pays.map(p => `<div class="item-box hot-border" onclick="openReceiptModal('${p.id}')"><div class="item-top"><b>${esc(p.date)}</b><b>${fmt(p.amount)}</b></div></div>`).join('') : `<div class="empty">${d.noPays}</div>`}
+  `;
+  $('modalSaveBtn').classList.add('hidden');
+  $('modalBg').classList.remove('hidden');
+}
+
+async function saveSitePayout(siteId) {
+  if (!isAdminOrChef()) return;
+  const userId = $('mPayUser').value;
+  const amount = Number($('mPayAmt').value) || 0;
+  const date = $('mPayDate').value || today();
+  if (!userId || amount <= 0) return toast(`Ishchi va summani kiriting`);
+  const actor = me();
+  const note = ($('mPayNote')?.value || '').trim();
+  const pay = { id: 'p_' + Date.now(), siteId, userId, amount, date, time: nowHM(), note, givenById: actor ? actor.id : '', givenByName: actor ? actor.name : 'Admin' };
+  db.payouts.unshift(pay);
+  saveLocal();
+  await cloudSet('payouts', pay);
+  openSiteModal(siteId);
+  toast((LANG_DICT[db.lang]||LANG_DICT.uz).payoutSavedToast);
+}
+
+function applyWorkerPreset() {
+  const v = $('workerPreset').value;
+  if (v === 'week') $('wrkFrom').value = daysAgo(7);
+  if (v === 'month') $('wrkFrom').value = daysAgo(30);
+  if (v === 'year') $('wrkFrom').value = daysAgo(365);
+  $('wrkTo').value = today();
+  renderWorkersTab();
+}
+
+function renderWorkersTab() {
+  const u = me();
+  if (!u) return;
+  const sel = $('workerSelect');
+  if (isAdminOrChef(u)) {
+    const curVal = sel.value || u.id;
+    sel.innerHTML = db.users.map(x => `<option value="${x.id}">${esc(x.name)} (${x.role})</option>`).join('');
+    if (db.users.some(x => x.id === curVal)) sel.value = curVal;
+  }
+  const targetId = isAdminOrChef(u) ? (sel.value || u.id) : u.id;
+  const f = $('wrkFrom').value || daysAgo(30);
+  const t = $('wrkTo').value || today();
+  const sess = db.sessions.filter(s => s.userId === targetId && s.date >= f && s.date <= t);
+  const pays = db.payouts.filter(p => p.userId === targetId && p.date >= f && p.date <= t);
+  const totalPaid = pays.reduce((a, b) => a + (+b.amount || 0), 0);
+  const bySite = {};
+  sess.forEach(s => {
+    if (!bySite[s.siteId]) bySite[s.siteId] = { days: new Set(), hours: 0 };
+    bySite[s.siteId].days.add(s.date);
+    bySite[s.siteId].hours += (+s.hours || calcElapsedHours(s.startTime));
+  });
+  const siteCards = Object.entries(bySite).map(([sid, info]) => {
+    const st = db.sites.find(x => x.id === sid);
+    const pSite = pays.filter(p => p.siteId === sid).reduce((a, b) => a + (+b.amount || 0), 0);
+    return `<div class="item-box" onclick="openWorkerSiteDetail('${targetId}','${sid}')"><div class="item-top"><b>🏗 ${esc(st ? st.name : sid)}</b><span class="tag ok">${info.days.size} kun · ${Math.round(info.hours * 10) / 10} soat</span></div><div class="meta">${(LANG_DICT[db.lang]||LANG_DICT.uz).sitePaidLbl}: <b>${fmt(pSite)}</b></div></div>`;
+  }).join('');
+  $('workerDetailBox').innerHTML = `
+    <div class="grid"><div class="stat cold"><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).totalReceivedLbl}</small><b>${fmt(totalPaid)}</b></div><div class="stat hot"><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).workedSitesLbl}</small><b>${Object.keys(bySite).length} ta</b></div></div>
+    <div style="margin-top:10px">${siteCards || `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).noWorkInRange}</div>`}</div>
+  `;
+}
+
+function renderStatsTab() {
+  const u = me();
+  if (!u) return;
+  const f = $('stFrom').value || daysAgo(30);
+  const t = $('stTo').value || today();
+  const s = db.sessions.filter(x => x.userId === u.id && x.date >= f && x.date <= t);
+  const days = new Set(s.map(x => x.date)).size;
+  const hours = Math.round(s.reduce((a, b) => a + (+b.hours || calcElapsedHours(b.startTime)), 0) * 10) / 10;
+  const paid = db.payouts.filter(p => p.userId === u.id && p.date >= f && p.date <= t).reduce((a, b) => a + (+b.amount || 0), 0);
+  $('statsSummaryCards').innerHTML = `<div class="stat hot"><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).workedHoursLbl}</small><b>${hours} ${(LANG_DICT[db.lang]||LANG_DICT.uz).hoursWord}</b></div><div class="stat cold"><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).receivedMoneyLbl}</small><b>${fmt(paid)}</b></div>`;
+  $('statsLeaderboard').innerHTML = `<div class="item-box"><div class="item-top"><b>${esc(u.name)} <span class="meta">@${esc(u.nick)}</span></b><span class="tag ok">${days} kun</span></div><div class="meta">Kun: <b>${days} kun</b> · Soat: <b>${hours} soat</b> · Olgan pul: <b>${fmt(paid)}</b></div></div>`;
+}
+
+function wuName(uid) {
+  const x = db.users.find(u => u.id === uid);
+  return x ? x.name : uid;
+}
+function downloadPayoutReceiptPNG(payoutId) {
+  const p = db.payouts.find(x => x.id === payoutId);
+  if (!p) return;
+  const wu = db.users.find(x => x.id === p.userId);
+  const st = db.sites.find(x => x.id === p.siteId);
+  const rcpNo = makeReceiptNo(p);
+  const amtText = (Math.round(Number(p.amount) || 0)).toLocaleString('ru-RU') + ' сом';
+  const giver = p.givenByName || 'Администратор';
+  const receiver = wu ? wu.name : p.userId;
+  const siteName = st ? st.name : '—';
+  const dtStr = (p.date || '') + (p.time ? ' · ' + p.time : '');
+  const noteStr = p.note ? p.note : 'Выплата по объекту';
+
+  const W = 720, H = 920;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#e5e7eb';
+  ctx.fillRect(0, 0, W, H);
+
+  // Rounded card helper
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // White card
+  ctx.save();
+  rrect(36, 36, W - 72, H - 72, 34);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.clip();
+
+  // Gradient header (Manas Teplo KG colors)
+  const grad = ctx.createLinearGradient(36, 36, W - 36, 280);
+  grad.addColorStop(0, '#991b1b');
+  grad.addColorStop(0.5, '#7f1d1d');
+  grad.addColorStop(1, '#1e3a8a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(36, 36, W - 72, 238);
+
+  // Checkmark circle
+  ctx.beginPath();
+  ctx.arc(W / 2, 118, 38, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 40px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✓', W / 2, 132);
+
+  // Header titles
+  ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('MANAS TEPLO KG · ОНЛАЙН ЧЕК', W / 2, 200);
+  ctx.font = '20px sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.fillText('Перевод средств успешно выполнен', W / 2, 236);
+
+  // Amount box
+  rrect(72, 304, W - 144, 132, 20);
+  ctx.fillStyle = '#f1f5f9';
+  ctx.fill();
+  ctx.fillStyle = '#64748b';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText('ПЕРЕВЕДЁННАЯ СУММА', W / 2, 348);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 52px sans-serif';
+  ctx.fillText(amtText, W / 2, 408);
+
+  // Detail rows
+  const rows = [
+    ['Статус:', '✅ Успешно переведено', '#0f766e'],
+    ['Отправитель:', giver, '#0f172a'],
+    ['Получатель:', receiver, '#0f172a'],
+    ['Объект:', siteName, '#0f172a'],
+    ['Дата и время:', dtStr, '#0f172a'],
+    ['Номер чека:', rcpNo, '#0f172a'],
+    ['Комментарий:', noteStr, '#0f172a']
+  ];
+  let ry = 492;
+  rows.forEach(([k, v, col], idx) => {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText(k, 76, ry);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = col;
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(String(v).slice(0, 32), W - 76, ry);
+
+    if (idx < rows.length - 1) {
+      ctx.strokeStyle = '#eef2f6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(76, ry + 20);
+      ctx.lineTo(W - 76, ry + 20);
+      ctx.stroke();
+    }
+    ry += 50;
+  });
+
+  // Footer
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(76, 818);
+  ctx.lineTo(W - 76, 818);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#64748b';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('⚡ MANAS TEPLO KG — Автоматический электронный чек', W / 2, 854);
+
+  ctx.restore();
+
+  const link = document.createElement('a');
+  link.download = `manas_teplo_chek_${rcpNo.replace('#','')}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  toast('Чек сохранён (PNG)');
+}
+
+function renderHistoryTab() {
+  const u = me();
+  if (!u) return;
+  const adminChef = isAdminOrChef(u);
+  const d = LANG_DICT[db.lang] || LANG_DICT.uz;
+  const mySess = db.sessions.filter(s => s.userId === u.id);
+  const myPays = db.payouts.filter(p => p.userId === u.id || (adminChef && p.givenById === u.id));
+  const items = [
+    ...mySess.map(s => ({ ts: s.id, html: `<div class="item-box"><div class="item-top"><b>${esc(s.userName)}</b><span class="tag ${s.endTime ? 'ok' : 'hot'}">${s.endTime ? s.hours + ' ' + d.hoursWord : d.statusActiveShort}</span></div><div class="meta">${d.sitesTitle}: <b>${esc(db.sites.find(x => x.id === s.siteId)?.name || '-')}</b> · ${esc(s.date)} · ${s.startTime} - ${s.endTime || d.nowLbl}</div></div>` })),
+    ...myPays.map(p => {
+      const isGiver = p.givenById === u.id && p.userId !== u.id;
+      const stName = db.sites.find(x => x.id === p.siteId)?.name || '-';
+      const rAmt = (Math.round(Number(p.amount)||0)).toLocaleString('ru-RU') + ' сом';
+      const titleTxt = isGiver ? `Выдано: ${esc(wuName(p.userId))}` : `Получено от: ${esc(p.givenByName || 'Админ')}`;
+      return { ts: p.id, html: `<div class="pay-card-v2" onclick="openReceiptModal('${p.id}')">
+        <div class="pay-left">
+          <div class="pay-ic">${isGiver ? '📤' : '📥'}</div>
+          <div style="min-width:0">
+            <div class="pay-title">${titleTxt}</div>
+            <div class="pay-meta">${esc(stName)} · ${esc(p.date)} ${esc(p.time || '')}${p.note ? ' · ' + esc(p.note) : ''}</div>
+          </div>
+        </div>
+        <div class="pay-right">
+          <div class="pay-amt" style="color:${isGiver ? '#dc2626' : '#0f766e'}">${isGiver ? '-' : '+'}${esc(rAmt)}</div>
+          <span class="pay-badge">Открыть чек</span>
+        </div>
+      </div>`; }
+    })
+  ].sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  $('historyList').innerHTML = items.length ? items.map(x => x.html).join('') : `<div class="empty">${d.historyEmpty}</div>`;
+}
+
+function renderChatSidebar() {
+  const u = me();
+  if (!u) return;
+  const q = cleanNick($('chatSearchNick')?.value || '');
+  const peers = db.users.filter(x => x.id !== u.id && (!q || cleanNick(x.nick).includes(q) || x.name.toLowerCase().includes(q)));
+  $('chatPeersList').innerHTML = peers.length ? peers.map(p => {
+    const isSub = (u.following || []).includes(p.id);
+    const av = p.avatar ? `<img src="${p.avatar}" style="width:28px;height:28px;border-radius:9px;object-fit:cover;vertical-align:middle;margin-right:6px">` : '';
+    return `<div class="item-box ${selectedChatPeerId === p.id ? 'hot-border' : ''}" onclick="selectChatPeer('${p.id}')">${av}<b>${esc(p.name)}</b> <span class="tag">@${esc(p.nick)}</span> ${isSub ? '<span class="tag ok">Obuna</span>' : ''}</div>`;
+  }).join('') : `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).noPeerFound}</div>`;
+}
+
+function selectChatPeer(peerId) {
+  selectedChatPeerId = peerId;
+  const peer = db.users.find(x => x.id === peerId);
+  const u = me();
+  $('chatActivePeerTitle').textContent = peer ? `${peer.name} (@${peer.nick})` : 'Suhbat';
+  const btn = $('btnFollowPeer');
+  btn.classList.remove('hidden');
+  const isSub = (u.following || []).includes(peerId);
+  btn.textContent = isSub ? `✔ Obuna bo'lingan` : `⭐ Obuna bo'lish`;
+  renderChatSidebar();
+  renderChatMessages();
+}
+
+async function toggleFollowPeer() {
+  const u = me();
+  if (!u || !selectedChatPeerId) return;
+  u.following = u.following || [];
+  if (u.following.includes(selectedChatPeerId)) u.following = u.following.filter(id => id !== selectedChatPeerId);
+  else u.following.push(selectedChatPeerId);
+  saveLocal();
+  await cloudSet('users', u);
+  selectChatPeer(selectedChatPeerId);
+}
+
+function renderChatMessages() {
+  const u = me();
+  if (!u || !selectedChatPeerId) return;
+  const msgs = db.messages.filter(m => (m.fromId === u.id && m.toId === selectedChatPeerId) || (m.fromId === selectedChatPeerId && m.toId === u.id)).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  $('chatMessagesBox').innerHTML = msgs.length ? msgs.map(m => `<div class="msg-bubble ${m.fromId === u.id ? 'msg-mine' : 'msg-other'}"><div>${esc(m.text)}</div><div style="font-size:10px;opacity:.75;margin-top:3px">${esc(m.time)}</div></div>`).join('') : `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).noMsgs}</div>`;
+}
+
+async function sendChatMsg() {
+  const u = me();
+  if (!u || !selectedChatPeerId) return toast(`Sherikni tanlang`);
+  const txt = ($('chatInput').value || '').trim();
+  if (!txt) return;
+  const msg = { id: 'm_' + Date.now(), fromId: u.id, toId: selectedChatPeerId, text: txt, time: nowHM() };
+  db.messages.push(msg);
+  $('chatInput').value = '';
+  saveLocal();
+  await cloudSet('messages', msg);
+  renderChatMessages();
+}
+
+function uploadAvatar(ev) {
+  const f = ev.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    const img = new Image();
+    img.onload = async () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const maxSide = 180;
+        let w = img.width || 180;
+        let h = img.height || 180;
+        if (w > h && w > maxSide) { h = Math.round(h * maxSide / w); w = maxSide; }
+        else if (h > maxSide) { w = Math.round(w * maxSide / h); h = maxSide; }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL('image/jpeg', 0.72);
+        const u = me();
+        if (!u) return;
+        u.avatar = compressed;
+        saveLocal();
+        await cloudSet('users', u);
+        renderSettingsTab();
+        toast('📷 Rasm saqlandi');
+      } catch (e) {
+        toast('Rasmni siqishda xato');
+      }
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+async function saveProfile() {
+  const u = me();
+  if (!u) return;
+  const name = ($('setName').value || '').trim();
+  const phone = ($('setPhone').value || '').trim();
+  const nick = cleanNick($('setNick').value);
+  if (!name) return toast(`Ismni kiriting`);
+  if (nick && isNickTaken(nick, u.id)) return toast(`Bu @nick band qilingan!`);
+  u.name = name; u.phone = phone; if (nick) u.nick = nick;
+  saveLocal();
+  await cloudSet('users', u);
+  bootSession();
+  toast(`💾 Profil saqlandi`);
+}
+
+function renderSettingsTab() {
+  const u = me();
+  if (!u) return;
+  $('setName').value = u.name || '';
+  $('setPhone').value = u.phone || '';
+  $('setNick').value = u.nick || '';
+  $('setLang').value = db.lang || 'uz';
+  $('setDispName').textContent = u.name;
+  $('setDispNick').textContent = '@' + u.nick;
+  $('setAvatarPreview').innerHTML = u.avatar ? `<img src="${u.avatar}">` : '👤';
+}
+
+async function adminCreateAccount() {
+  if (!isAdmin()) return;
+  const name = ($('admRegName').value || '').trim();
+  const nick = cleanNick($('admRegNick').value) || ('user_' + String(Date.now()).slice(-4));
+  const email = ($('admRegEmail').value || '').trim().toLowerCase();
+  const pass = ($('admRegPass').value || '').trim() || '123456';
+  const role = $('admRegRole').value || 'worker';
+  if (!name || !email) return toast(`Ism va email kiriting`);
+  if (db.users.some(u => (u.email || '').toLowerCase() === email)) return toast(`Email band`);
+  if (isNickTaken(nick)) return toast(`@nick band`);
+  const user = { id: 'u_' + Date.now(), name, nick, email, pass, phone: '', avatar: '', role, approved: true, blocked: false, following: [], createdAt: today() };
+  db.users.push(user);
+  $('admRegName').value = ''; $('admRegNick').value = ''; $('admRegEmail').value = ''; $('admRegPass').value = '';
+  saveLocal();
+  await cloudSet('users', user);
+  renderAll();
+  toast(`✔ Akkaunt yaratildi va bulutga yozildi`);
+}
+
+async function adminApprove(id) {
+  const u = db.users.find(x => x.id === id);
+  if (!u) return;
+  u.approved = true;
+  saveLocal();
+  await cloudSet('users', u);
+  renderAll();
+  toast(`✔ Tasdiqlandi: ${u.name}`);
+}
+async function adminChangeRole(id, role) {
+  const u = db.users.find(x => x.id === id);
+  if (!u) return;
+  u.role = role;
+  u.approved = true;
+  saveLocal();
+  await cloudSet('users', u);
+  if (db.currentUserId === id) bootSession();
+  else renderAll();
+  toast(`Rol yangilandi: ${role}`);
+}
+async function adminToggleBlock(id) {
+  const u = db.users.find(x => x.id === id);
+  if (!u || (u.email || '').toLowerCase() === SUPER_ADMIN_EMAIL) return;
+  u.blocked = !u.blocked;
+  saveLocal();
+  await cloudSet('users', u);
+  renderAll();
+}
+
+function renderAdminTab() {
+  if (!isAdmin()) return;
+  const pending = db.users.filter(u => !u.approved);
+  $('admPendingBox').innerHTML = pending.length ? pending.map(p => `<div class="item-box warn-border"><div class="item-top"><b>${esc(p.name)} (@${esc(p.nick)})</b><button class="btn ok small" onclick="adminApprove('${p.id}')">✔ Tasdiqlash</button></div><div class="meta">${esc(p.email)} · Parol: <b>${esc(p.pass)}</b></div></div>`).join('') : `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).noPending}</div>`;
+  $('admUsersBox').innerHTML = db.users.map(u => `<div class="item-box"><div class="item-top"><b>${esc(u.name)} <span class="tag">@${esc(u.nick)}</span> ${u.blocked ? '<span class="tag hot">BLOK</span>' : ''}</b><div style="display:flex;gap:5px"><select style="width:auto;padding:4px 8px" onchange="adminChangeRole('${u.id}',this.value)"><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option><option value="chef" ${u.role==='chef'?'selected':''}>Shef</option><option value="worker" ${u.role==='worker'?'selected':''}>Ishchi</option></select>${(u.email || '').toLowerCase() !== SUPER_ADMIN_EMAIL ? `<button class="btn red-soft small" onclick="adminToggleBlock('${u.id}')">${u.blocked?'Ochish':'Blok'}</button>` : ''}</div></div><div class="meta">Email: <b>${esc(u.email)}</b> · Parol: <b>${esc(u.pass)}</b></div></div>`).join('');
+}
+
+async function saveOwnerPayment(siteId) {
+  if (!isAdminOrChef()) return;
+  const s = db.sites.find(x => x.id === siteId);
+  if (!s) return;
+  s.earned = Math.max(0, Number($('mOwnerReceived')?.value) || 0);
+  saveLocal();
+  await cloudSet('sites', s);
+  openSiteModal(siteId);
+  renderAll();
+  toast('Egasidan olingan pul saqlandi');
+}
+async function finishSiteCompletely(siteId) {
+  if (!isAdminOrChef()) return;
+  const s = db.sites.find(x => x.id === siteId);
+  if (!s) return;
+  s.status = 'done';
+  s.endDate = today();
+  saveLocal();
+  await cloudSet('sites', s);
+  closeModal();
+  renderAll();
+  toast('Obyekt yakunlandi');
+}
+async function addSiteNote(siteId) {
+  const u = me();
+  if (!u) return;
+  const txt = ($('mSiteNoteInput')?.value || '').trim();
+  if (!txt) return toast('Izoh kiriting');
+  const noteObj = { id: 'n_' + Date.now(), siteId, authorId: u.id, authorName: u.name, authorNick: u.nick, date: today(), time: nowHM(), text: txt };
+  db.siteNotes.push(noteObj);
+  saveLocal();
+  await cloudSet('siteNotes', noteObj);
+  openSiteModal(siteId);
+  toast((LANG_DICT[db.lang]||LANG_DICT.uz).noteAddedToast);
+}
+
+async function deleteSiteNote(noteId, siteId) {
+  if (!isAdminOrChef()) return toast('Faqat Admin va Shef o‘chira oladi');
+  const noteObj = (db.siteNotes || []).find(n => n.id === noteId);
+  db.siteNotes = (db.siteNotes || []).filter(n => n.id !== noteId);
+  saveLocal();
+  try {
+    if (fsDb && noteObj && noteObj.id) {
+      await fsDb.collection('siteNotes').doc(sanitizeDocId(noteObj.id)).delete();
+      setCloudBadge('☁ Sync ✔');
+    }
+  } catch (e) {
+    const code = e && e.code ? e.code : 'error';
+    setCloudBadge('☁ Err: ' + code);
+    toast('⚠ Bulutdan o‘chirishda xato: ' + code);
+  }
+  openSiteModal(siteId);
+  toast((LANG_DICT[db.lang]||LANG_DICT.uz).noteDeletedToast);
+}
+function renderHome() {
+  const u = me();
+  if (!u) return;
+  const openSess = db.sessions.find(s => s.userId === u.id && !s.endTime);
+  const st = openSess ? db.sites.find(x => x.id === openSess.siteId) : null;
+  if (openSess) {
+    const hrs = calcElapsedHours(openSess.startTime);
+    $('homeWorkStatus').innerHTML = `<small>${(LANG_DICT[db.lang]||LANG_DICT.uz).activeStatus}</small><strong>${esc(st ? st.name : '—')}</strong><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).startedAtLbl}: <b>${openSess.startTime}</b> · ${(LANG_DICT[db.lang]||LANG_DICT.uz).elapsedLbl}: <b>${hrs} ${(LANG_DICT[db.lang]||LANG_DICT.uz).hoursWord}</b></small>`;
+  } else {
+    $('homeWorkStatus').innerHTML = `<small>${(LANG_DICT[db.lang]||LANG_DICT.uz).idleStatus}</small><strong>${(LANG_DICT[db.lang]||LANG_DICT.uz).siteSelectLbl}</strong><small>${(LANG_DICT[db.lang]||LANG_DICT.uz).idleSub}</small>`;
+  }
+  const openSites = db.sites.filter(s => s.status !== 'done');
+  $('homeSiteSelect').innerHTML = openSites.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('') || `<option value="">${(LANG_DICT[db.lang]||LANG_DICT.uz).noActiveSite}</option>`;
+  const f = $('homeFrom').value || daysAgo(30);
+  const t = $('homeTo').value || today();
+  const pays = db.payouts.filter(p => p.userId === u.id && p.date >= f && p.date <= t);
+  const sess = db.sessions.filter(s => s.userId === u.id && s.date >= f && s.date <= t);
+  $('homeRangePaid').textContent = fmt(pays.reduce((a, b) => a + (+b.amount || 0), 0));
+  $('homeRangeDays').textContent = new Set(sess.map(x => x.date)).size + ' ' + (LANG_DICT[db.lang]||LANG_DICT.uz).daysWord;
+  $('homeRangePayouts').innerHTML = pays.length ? pays.map(p => {
+    const sObj = db.sites.find(x => x.id === p.siteId);
+    return `<div class="item-box"><div class="item-top"><b>${esc(sObj ? sObj.name : 'Obyekt')}</b><b>${fmt(p.amount)}</b></div><div class="meta">Sana: ${esc(p.date)}</div></div>`;
+  }).join('') : `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).noRangePaid}</div>`;
+}
+
+function renderSitesTab() {
+  const u = me();
+  if (!u) return;
+  const adminChef = isAdminOrChef(u);
+  $('sitesList').innerHTML = db.sites.length ? db.sites.map(s => {
+    const liveUsers = db.sessions.filter(ws => ws.siteId === s.id && !ws.endTime).map(ws => ws.userName);
+    const totalPaid = db.payouts.filter(p => p.siteId === s.id).reduce((a, b) => a + (+b.amount || 0), 0);
+    const rem = (Number(s.earned) || 0) - totalPaid;
+    const d = LANG_DICT[db.lang]||LANG_DICT.uz;
+    return `<div class="item-box ${s.status === 'active' ? 'hot-border' : ''}" onclick="openSiteModal('${s.id}')"><div class="item-top"><b>🏗 ${esc(s.name)}</b><span class="tag ${s.status === 'active' ? 'hot' : 'ok'}">${s.status === 'active' ? d.statusActive : d.statusDone}</span></div><div class="meta">${d.startedLbl}: <b>${esc(s.startDate)}</b>${adminChef ? ` · ${d.activeWorkersLbl}: <b>${liveUsers.length ? esc(liveUsers.join(', ')) : d.noneLbl}</b><br>${d.fromOwnerLbl}: <b>${fmt(s.earned)}</b> · ${d.paidLbl}: <b>${fmt(totalPaid)}</b> · ${d.remLbl}: <b>${fmt(rem)}</b>` : ''}</div></div>`;
+  }).join('') : `<div class="empty">${(LANG_DICT[db.lang]||LANG_DICT.uz).siteEmpty}</div>`;
+}
+
+function renderAll() {
+  renderHome();
+  renderSitesTab();
+  renderWorkersTab();
+  renderStatsTab();
+  renderHistoryTab();
+  renderChatSidebar();
+  renderChatMessages();
+  renderSettingsTab();
+  renderAdminTab();
+}
+
+function closeModal() {
+  $('modalSaveBtn').classList.remove('hidden');
+  $('modalSaveBtn').onclick = null;
+  $('modalBg').classList.add('hidden');
+}
+
+['siteStart','homeFrom','homeTo','wrkFrom','wrkTo','stFrom','stTo'].forEach(id => {
+  if (!$(id)) return;
+  if (id === 'homeFrom' || id === 'wrkFrom' || id === 'stFrom') $(id).value = daysAgo(30);
+  else $(id).value = today();
+});
+
+
+function bindFallbackListeners() {
+  try {
+    if ($('authLangUz')) $('authLangUz').onclick = function() { setLang('uz'); };
+    if ($('authLangRu')) $('authLangRu').onclick = function() { setLang('ru'); };
+    if ($('tabLogin')) $('tabLogin').onclick = function() { switchAuthTab('login'); };
+    if ($('tabReg')) $('tabReg').onclick = function() { switchAuthTab('register'); };
+    if ($('btnDoLogin')) $('btnDoLogin').onclick = function() { doLogin(); };
+    if ($('btnDoReg')) $('btnDoReg').onclick = function() { doRegister(); };
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  bindFallbackListeners();
+  try {
+    const savedL = localStorage.getItem(LANG_KEY);
+    if (savedL) db.lang = savedL;
+  } catch (e) {}
+  try { setLang(db.lang || 'uz'); } catch (e) {}
+  try { bootSession(); } catch (e) {}
+  try { initFirebase(); } catch (e) {}
+});
+
+bindFallbackListeners();
+
+if ($('modalBg')) {
+  $('modalBg').addEventListener('click', (e) => { if (e.target === $('modalBg')) closeModal(); });
+}
+
+window.__manasErrGuard = true;
+window.addEventListener('error', function(e) {
+  try {
+    var msg = (e && e.message) ? e.message : 'Xato';
+    var box = document.getElementById('authMsg');
+    if (box) { box.style.color = '#dc2626'; box.textContent = 'JS: ' + msg; }
+  } catch(_) {}
+});
+
+</script>
+</body>
+</html>
